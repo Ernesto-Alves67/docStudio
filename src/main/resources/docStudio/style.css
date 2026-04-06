@@ -1,0 +1,103 @@
+/* Definição da Paleta de Cores (Variáveis) */
+.root {
+    -fx-base: #1e1e1e;
+    -fx-background: #1e1e1e;
+    -fx-control-inner-background: #1e1e1e;
+    
+    /* Cores de Destaque */
+    -fx-accent: #264f78; /* Azul seleção */
+    -fx-focus-color: #007acc;
+}
+
+/* --- TREE VIEW (Navegação) --- */
+.tree-view {
+    -fx-background-color: #1e1e1e;
+    -fx-border-color: #2b2b2b;
+    -fx-border-width: 0 1 0 0; /* Linha sutil à direita */
+}
+
+.tree-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #cccccc;
+    -fx-padding: 3 0 3 5;
+}
+
+.tree-cell:hover {
+    -fx-background-color: #2a2d2e;
+}
+
+.tree-cell:selected {
+    -fx-background-color: #37373d;
+    -fx-text-fill: #ffffff;
+}
+
+/* --- TAB PANE (Editor de Arquivos) --- */
+.tab-pane .tab-header-area .tab-header-background {
+    -fx-background-color: #252526; /* Cor da barra de abas */
+}
+
+.tab {
+    -fx-background-color: #2d2d2d;
+    -fx-background-insets: 0 1 0 1;
+}
+
+.tab:selected {
+    -fx-background-color: #1e1e1e; /* Mesma cor do fundo do editor */
+}
+
+.tab .tab-label {
+    -fx-text-fill: #969696;
+}
+
+.tab:selected .tab-label {
+    -fx-text-fill: #ffffff;
+}
+
+/* --- TEXT AREA (Logs e Editor) --- */
+.text-area {
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 13px;
+    -fx-text-fill: #d4d4d4;
+}
+
+.text-area .content {
+    -fx-background-color: #1e1e1e;
+}
+
+/* Estilo da ScrollBar (para não ficar aquele branco feio) */
+.scroll-bar:vertical, .scroll-bar:horizontal {
+    -fx-background-color: #2b2b2b;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #424242;
+    -fx-background-radius: 0;
+}
+
+/* --- TOOLBAR e BOTÕES --- */
+.tool-bar {
+    -fx-background-color: #333333;
+    -fx-border-color: #2b2b2b;
+    -fx-border-width: 0 0 1 0;
+}
+
+.button {
+    -fx-background-color: #3c3c3c;
+    -fx-text-fill: #ffffff;
+    -fx-background-radius: 3;
+}
+
+.button:hover {
+    -fx-background-color: #4d4d4d;
+}
+
+/* --- SPLIT PANE (Divisórias) --- */
+.split-pane {
+    -fx-background-color: #252526;
+    -fx-padding: 0;
+}
+
+.split-pane-divider {
+    -fx-background-color: #2b2b2b;
+    -fx-padding: 1.5; /* Espessura da linha divisória */
+}
