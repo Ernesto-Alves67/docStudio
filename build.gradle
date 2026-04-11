@@ -7,9 +7,6 @@ repositories {
     mavenCentral()
 }
 
-dependencies {
-    // JavaFX já é gerenciado pelo plugin 'org.openjfx.javafxplugin'
-}
 
 javafx {
     version = "17" 
@@ -43,13 +40,11 @@ jar {
 
 // 2. Prepara a pasta de entrada para o jpackage
 tasks.register("prepareJPackage", Copy) {
-    dependsOn "jar" // Depende do jar, não do build completo para ser mais rápido
+    dependsOn "jar"
 
-    // Pega o JAR gerado
+
     from(jar.archiveFile)
     
-    // Pega o seu executável auxiliar
-    // Certifique-se que a pasta 'app' está na raiz do projeto
     from("app/generator.exe") 
 
     into("build/input")
@@ -68,16 +63,14 @@ tasks.register("createExe", Exec) {
         '--name', 'DocStudio', 
         '--main-jar', 'docstudio.jar', 
         '--main-class', 'docStudio.Main', 
-        '--module-path', 'C:\\javafx\\lib', 
+        '--module-path', configurations.runtimeClasspath.asPath, 
         '--add-modules', 'javafx.controls,javafx.fxml,javafx.web'
 }
 
 tasks.register("runExe", Exec) {
 	dependsOn "createExe"
     
-    // Definimos o diretório de trabalho onde o EXE realmente mora
     workingDir "build/dist/DocStudio"
 
-    // No Windows, usamos o shell para garantir que o processo seja disparado corretamente
     commandLine 'cmd', '/c', 'start', 'DocStudio.exe'
 }
